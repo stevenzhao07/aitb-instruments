@@ -1,0 +1,76 @@
+{
+ "implementation": "node_verifier/verify.mjs",
+ "coverage": {
+  "N0": [
+   "S1",
+   "S11"
+  ],
+  "N1": [
+   "S1",
+   "S4",
+   "S12",
+   "S14"
+  ],
+  "N2": [
+   "S4",
+   "S12"
+  ],
+  "N3": [
+   "S2",
+   "S3"
+  ],
+  "N4": [
+   "S3",
+   "S12",
+   "S17"
+  ],
+  "N5": [
+   "S6",
+   "S11",
+   "S12",
+   "S14"
+  ],
+  "N6": [
+   "S13"
+  ],
+  "N7": [
+   "S17"
+  ],
+  "N8": [
+   "S1"
+  ],
+  "N9": [
+   "S18"
+  ],
+  "N10": [
+   "S12"
+  ],
+  "N11": [
+   "S15"
+  ],
+  "N12": [
+   "S11",
+   "S12"
+  ],
+  "N14": [
+   "S11"
+  ],
+  "N15": [
+   "S5"
+  ],
+  "N16": [
+   "S7"
+  ],
+  "N17": [
+   "S10"
+  ],
+  "N18": [
+   "S8"
+  ],
+  "N19": [
+   "S6"
+  ]
+ },
+ "notes": "Declared coverage: which corpus rules (S-labels) each check of THIS implementation is responsible for. Declared by reading the code, not inferred from case names or co-occurrence. A verifier SHOULD ship a file like this so its reasons can be scored without guessing. See tool reason_agreement.py.",
+ "version": "0.1"
+}

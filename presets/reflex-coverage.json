@@ -1,0 +1,64 @@
+{
+ "name": "reflex-coverage",
+ "title": "反照覆盖元检查（每道门禁必须有反照）",
+ "profile": "standard",
+ "notes": "判的是台子自己：凡 profile=gate 的预设，要么有同名 *-negctl.json，要么自身含负控检查。这条是别的台子没有的一格——对手查的是覆盖表的诚实性，这里查的是判据的敏感性。缺一条就红，红了就得补反照，不许靠人记得。",
+ "checks": [
+  {
+   "id": "reflex.coverage",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 60,
+   "cmd": "python tools/reflex_coverage.py",
+   "expect": "缺=无"
+  },
+  {
+   "id": "reflex.preset_expect",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 300,
+   "cmd": "python tools/check_preset_expect.py",
+   "expect": "PRESET-EXPECT OK"
+  },
+  {
+   "id": "reflex.claim_lint",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 300,
+   "cmd": "python tools/claim_lint.py",
+   "expect": "CLAIM-LINT OK files="
+  },
+  {
+   "id": "reflex.claim_lint_selftest",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 300,
+   "cmd": "python tools/claim_lint.py --selftest",
+   "expect": "CLAIM-LINT SELFTEST OK"
+  },
+  {
+   "id": "reflex.completeness",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 120,
+   "cmd": "python tools/completeness_check.py",
+   "expect": "COMPLETENESS OK"
+  },
+  {
+   "id": "reflex.completeness_selftest",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 120,
+   "cmd": "python tools/completeness_check.py --selftest",
+   "expect": "COMPLETENESS SELFTEST OK"
+  },
+  {
+   "id": "reflex.completeness_map",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 120,
+   "cmd": "python tools/completeness_check.py --map",
+   "expect": "REQMAP OK"
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+ "name": "pccp-bench-negctl",
+ "title": "PCCP-Bench 判据的反照（证明这套检查会红）",
+ "profile": "negctl",
+ "notes": "教义 T1：从没被观察到失败的检查不算检查。本 preset 故意抽掉记录里的历史版本声明，让 claims 必须报 DOI-WITHOUT-RECORD；它必须 exit 1 才算守住。单独立文件，是为了让 pccp-bench 本体保持绿灯可当门禁。",
+ "checks": [
+  {
+   "id": "pccp.negctl.claims-must-go-red",
+   "type": "cmd",
+   "negative_control": true,
+   "cmd": "python tools/pccp_verify.py claims --dir ${PCCP_DIR} --record ${PCCP_RECORD_STRIPPED}",
+   "expect": "CLAIMS: CLEAN",
+   "expect_status": "FAIL",
+   "notes": "期望串取 CLAIMS: CLEAN（判据失灵才会印出来），配 expect_status=FAIL；出现 CLEAN 即判据失灵"
+  },
+  {
+   "id": "pccp.negctl.root-byte-flip",
+   "type": "cmd",
+   "negative_control": true,
+   "cmd": "python tools/pccp_verify.py dir --dir ${PCCP_DIR} --expect ${PCCP_ROOT} --break",
+   "expect": "NEGATIVE-CONTROL: OK"
+  }
+ ]
+}

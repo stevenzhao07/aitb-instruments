@@ -1,0 +1,16 @@
+{
+ "name": "corpus-health-negctl",
+ "title": "语料体检的反照（改坏一字节必须判红）",
+ "profile": "negctl",
+ "notes": "corpus-health 的反照：把冻结语料复制到临时目录、改一个字节，树校验必须报 TREE CHANGED 且退出码非零。若复制后仍 TREE OK，说明门是瞎的。",
+ "checks": [
+  {
+   "id": "corpus.negctl.tree_detects_edit",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 180,
+   "cmd": "python tools/corpus_health_negctl.py",
+   "expect": "NEGCTL OK detected=tree-changed"
+  }
+ ]
+}

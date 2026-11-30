@@ -1,0 +1,63 @@
+{
+ "name": "completeness-requirements",
+ "title": "完整性要求的单一真源（EQR §18 / VPB §8 / GAR 行表要求）",
+ "notes": "每一条要求都必须同时具备两个东西：代码里的判据（predicate）、以及一个必定能把它打红的坏夹具。只有判据没有夹具的要求，本身就是一个未受检验的主张。本文件与 tools/completeness_check.py 双向校验，任何一侧多一条少一条都会红。",
+ "requirements": [
+  {
+   "id": "N1",
+   "statement": "pass + fail + skipped = attempted，算术必须平",
+   "predicate": "n1_arithmetic",
+   "sources": "EQR §18（attempted/pass/fail/skipped 四项必须同报）；VPB §8（清单须可审计）",
+   "fixture": "pass 不变、fail 加一，算术不平"
+  },
+  {
+   "id": "N2",
+   "statement": "attempted 必须等于语料里的案例数，不能少跑还写好数",
+   "predicate": "n2_attempted_matches_corpus",
+   "sources": "EQR §18（attempted-vector count 与语料摘要绑定）",
+   "fixture": "清单 attempted 超过语料案例数"
+  },
+  {
+   "id": "N3",
+   "statement": "清单里的 id 与运行结果里的 id 是同一集合，两侧都不许漏",
+   "predicate": "n3_same_id_set",
+   "sources": "EQR §18（individual vector outcomes）；§20（逐向量独立比较）",
+   "fixture": "运行结果少一行"
+  },
+  {
+   "id": "N4",
+   "statement": "skipped = 0 才准称 complete；有跳过必须写 incomplete",
+   "predicate": "n4_skipped_blocks_complete",
+   "sources": "EQR §18（skipped/omitted 不得称 complete）；VPB §8",
+   "fixture": "skipped=2 但仍写 complete"
+  },
+  {
+   "id": "N5",
+   "statement": "fail > 0 同样不得称 complete",
+   "predicate": "n5_failed_blocks_complete",
+   "sources": "EQR §18（… or failed 不得称 complete）；§12（一例失败足以否证完整主张）",
+   "fixture": "fail=1 但仍写 complete"
+  },
+  {
+   "id": "N6",
+   "statement": "清单必须写明 pass 计的是什么（拒判极性一致，而非判定全等）",
+   "predicate": "n6_counting_rule_stated",
+   "sources": "EQR §11/§20（逐向量比较）；本 I-D §6.5（极性 ≠ 判定全等）",
+   "fixture": "缺 counting_rule 字段"
+  },
+  {
+   "id": "N7",
+   "statement": "fail 必须由 attempted-pass-skipped 推出，不得独立填写",
+   "predicate": "n7_fail_is_derived",
+   "sources": "EQR §18（四项同报）；VPB §8（数字须自洽）",
+   "fixture": "fail 手改 +1 而其余不动"
+  },
+  {
+   "id": "N8",
+   "statement": "pass 必须等于运行结果里的极性一致条数，不得独立声称",
+   "predicate": "n8_pass_matches_run",
+   "sources": "EQR §20（逐向量独立比较）；§12（失败一例即否证）",
+   "fixture": "pass 比实测少一"
+  }
+ ]
+}

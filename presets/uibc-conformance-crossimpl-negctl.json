@@ -1,0 +1,17 @@
+{
+ "name": "uibc-conformance-crossimpl-negctl",
+ "title": "第二实现的反照（证明它不是橡皮图章）",
+ "profile": "negctl",
+ "notes": "教义 T1：把正确包改坏一个字节，第二实现必须拒绝。期望串故意取“判定: INCONCLUSIVE”——只有在它开始橡皮图章时才会印出来，那时本条记 FAIL。本 preset 必须 exit 1 才算守住。",
+ "checks": [
+  {
+   "id": "crossimpl.negctl.mutated-must-be-refused",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 120,
+   "cmd": "python tools/node_verifier_negctl.py",
+   "expect": "判定: INCONCLUSIVE",
+   "expect_status": "FAIL"
+  }
+ ]
+}

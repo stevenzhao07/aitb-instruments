@@ -1,0 +1,32 @@
+{
+ "name": "uibc-conformance-crossimpl",
+ "title": "UIBC 一致性语料的第二实现（Node/JS）交叉核对",
+ "profile": "gate",
+ "notes": "20261130 收官：把 7 条原本只能靠读参考源码才知道的规则写成规范条文（见《规范增补_UIBC一致性_20261130》），第二实现按条文实现后由 51/58 升到 58/58、误拒 0。判的是：同一批 58 个案例包，另一套语言、另一套代码、只依据公开条文与归档字节，能否得出同一极性。边界：仍是同作者，按 IETF VPB 只是 LOCAL_CONFORMANT，不算独立复现。",
+ "checks": [
+  {
+   "id": "crossimpl.polarity",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 300,
+   "cmd": "node tools/node_verifier/verify.mjs --suite ${UIBC_CONFORMANCE_DIR}",
+   "expect": "极性一致 58/58"
+  },
+  {
+   "id": "crossimpl.no-false-reject",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 300,
+   "cmd": "node tools/node_verifier/verify.mjs --suite ${UIBC_CONFORMANCE_DIR}",
+   "expect": "误拒正确包 0"
+  },
+  {
+   "id": "crossimpl.corpus-defect-case17",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 60,
+   "cmd": "python tools/check_corpus_json.py ${UIBC_CONFORMANCE_DIR}",
+   "expect": "非法JSON=1 共340个 案例=17"
+  }
+ ]
+}

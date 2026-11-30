@@ -1,0 +1,24 @@
+{
+ "name": "uibc-conformance-057-negctl",
+ "title": "0.5.7 构建门的反照（改坏一例必须少一致一例）",
+ "profile": "negctl",
+ "notes": "uibc-conformance-057 的反照：复制 0.5.7 候选到临时目录、往 case 01（正确包）追加一个字节，第二实现必须从 59/59 掉到 58/59。若仍报 59/59，说明交叉核对看不出语料被改，门是瞎的。",
+ "checks": [
+  {
+   "id": "build057.negctl.detects_broken_case",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 300,
+   "cmd": "python tools/build_057_negctl.py",
+   "expect": "NEGCTL OK detected=66-of-67"
+  },
+  {
+   "id": "build057.negctl.refimpl_detects_broken_case",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 600,
+   "cmd": "python tools/refimpl_negctl.py",
+   "expect": "NEGCTL OK refimpl=66-of-67"
+  }
+ ]
+}

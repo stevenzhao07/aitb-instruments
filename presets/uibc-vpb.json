@@ -1,0 +1,22 @@
+{
+ "name": "uibc-vpb",
+ "description": "VPB 升格回执：draft-watts-verification-promotion-boundaries-02 六阶段，逐级给或拒，禁止证据折叠",
+ "checks": [
+  {
+   "id": "vpb.receipt",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 600,
+   "cmd": "python tools/vpb_receipt.py --request LOCAL_CONFORMANT",
+   "expect": "VPB GRANTED requested=LOCAL_CONFORMANT"
+  },
+  {
+   "id": "vpb.negctl",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 600,
+   "cmd": "python tools/vpb_negctl.py",
+   "expect": "VPB-NEGCTL OK denies=3"
+  }
+ ]
+}

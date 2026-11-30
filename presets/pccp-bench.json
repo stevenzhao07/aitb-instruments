@@ -1,0 +1,58 @@
+{
+ "name": "pccp-bench",
+ "title": "PCCP-Bench 冻结、可发布性（AITB · 试真台）",
+ "profile": "gate",
+ "notes": "20261130 接线与纠口：①变量 PCCP_DIR/ZIP/ROOT/VERSION/DATASET/RECORD 已进 config.local.json，原先 7 条 BLOCKED/exception 全部落到真实字节；②pccp_verify.py claims 只认 standing_entry.json，而本仓根本没有这个文件，等于结构上必然误红——改为接受 .zenodo.json 记录、按 doi+related_identifiers 判'文本里的 DOI 是否有记录声明'，无记录时记 BLOCKED（rc=2）而不是放过；③据实补声明：历史 0.1.0/0.1.1/0.1.2 记录已在 .zenodo.json 登记 isPreviousVersion（归档字节不含该文件，冻结根不受影响）。判的是 PCCP-Bench 这套字节还是不是 2d305387… 那一批，以及它够不够格对外发。检查器 tools/pccp_verify.py 自带反照（--break）：改一字节根必须变，根不变就算这道检查是装饰。本 preset 现况是**故意红两条**：许可未定（pccp.license-set）、文本若出现 DOI 而记录无 DOI（pccp.claims）—— 红了才是事实，不许为了好看把这两条放宽。路径变量在 config.local.json 的 vars 里，缺变量时相应检查记 BLOCKED，不折算 PASS。",
+ "checks": [
+  {
+   "id": "pccp.stage-root",
+   "type": "cmd",
+   "cmd": "python tools/pccp_verify.py dir --dir ${PCCP_DIR} --expect ${PCCP_ROOT}",
+   "expect": "ROOT: OK"
+  },
+  {
+   "id": "pccp.negative-control",
+   "type": "cmd",
+   "cmd": "python tools/pccp_verify.py dir --dir ${PCCP_DIR} --expect ${PCCP_ROOT} --break",
+   "expect": "NEGATIVE-CONTROL: OK"
+  },
+  {
+   "id": "pccp.archive",
+   "type": "cmd",
+   "cmd": "python tools/pccp_verify.py zip --zip ${PCCP_ZIP} --expect ${PCCP_ROOT}",
+   "expect": "ARCHIVE: OK"
+  },
+  {
+   "id": "pccp.versions",
+   "type": "cmd",
+   "cmd": "python tools/pccp_verify.py versions --dir ${PCCP_DIR} --expect ${PCCP_VERSION}",
+   "expect": "VERSIONS: OK"
+  },
+  {
+   "id": "pccp.license-set",
+   "type": "cmd",
+   "cmd": "python tools/pccp_verify.py license --dir ${PCCP_DIR}",
+   "expect": "LICENSE: SET"
+  },
+  {
+   "id": "pccp.claims",
+   "type": "cmd",
+   "cmd": "python tools/pccp_verify.py claims --dir ${PCCP_DIR} --record ${PCCP_RECORD}",
+   "expect": "CLAIMS: CLEAN"
+  },
+  {
+   "id": "pccp.bench-commit-check",
+   "type": "cmd",
+   "cwd": "${PCCP_DATASET}",
+   "cmd": "python bench.py --commit-check",
+   "expect": "PASS"
+  },
+  {
+   "id": "pccp.bench-reference-run",
+   "type": "cmd",
+   "cwd": "${PCCP_DATASET}",
+   "cmd": "python bench.py --submit adapter_reference.py",
+   "expect": "0.9688"
+  }
+ ]
+}

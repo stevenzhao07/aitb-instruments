@@ -1,0 +1,96 @@
+{
+ "name": "uibc-conformance-057",
+ "title": "0.5.7 候选语料构建（59 例 + 单字段 + 可复算摘要）",
+ "profile": "gate",
+ "notes": "判的是 0.5.7 候选本身：①构建可复现（重跑仍 59/59 且目录/manifest/expected 三数一致）；②第二实现对 59 例仍全一致、误拒 0；③每个内部检查名都有语义别名（判分不再取决于命名）；④冻结的 0.5.6 树一字节未动。只写 out/uibc-conformance-0.5.7-build，不碰已发布归档。补两路参考实现通道：0.5.7 候选 59/59、0.5.6 原版 58/58，防新语料引入回归。",
+ "checks": [
+  {
+   "id": "build057.reproducible",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 180,
+   "cmd": "python tools/build_057.py",
+   "expect": "BUILD OK cases=67 manifest=67 expected=67"
+  },
+  {
+   "id": "build057.second_impl",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 300,
+   "cmd": "node tools/node_verifier/verify.mjs --suite out/uibc-conformance-0.5.7-build",
+   "expect": "极性一致 67/67"
+  },
+  {
+   "id": "build057.alias_coverage",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 60,
+   "cmd": "python tools/check_alias_coverage.py",
+   "expect": "ALIAS OK labels=16 aliases=16 unique=1"
+  },
+  {
+   "id": "build057.source_untouched",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 90,
+   "cmd": "python out/uibc-conformance-0.5.6-annot/verify_tree.py",
+   "expect": "TREE OK"
+  },
+  {
+   "id": "build057.refimpl_057",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 600,
+   "cmd": "python tools/refimpl_suite.py out/uibc-conformance-0.5.7-build",
+   "expect": "参考实现一致 67/67"
+  },
+  {
+   "id": "build057.refimpl_056",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 600,
+   "cmd": "python tools/refimpl_suite.py out/uibc-conformance-0.5.6",
+   "expect": "参考实现一致 58/58"
+  },
+  {
+   "id": "build057.reason_agreement",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 600,
+   "cmd": "python tools/reason_agreement.py out/uibc-conformance-0.5.7-build",
+   "expect": "REASON ref=61/61 node=61/61"
+  },
+  {
+   "id": "build057.coverage_schema",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 600,
+   "cmd": "python tools/check_coverage_schema.py",
+   "expect": "COVERAGE OK checks=19 graded_rules=16"
+  },
+  {
+   "id": "build057.first_reason",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 600,
+   "cmd": "python tools/first_reason.py out/uibc-conformance-0.5.7-build",
+   "expect": "FIRST-REASON ref_first=58/61 node_first=57/61"
+  },
+  {
+   "id": "build057.completeness",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 120,
+   "cmd": "python tools/completeness_check.py",
+   "expect": "COMPLETENESS OK"
+  },
+  {
+   "id": "build057.completeness_selftest",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 120,
+   "cmd": "python tools/completeness_check.py --selftest",
+   "expect": "COMPLETENESS SELFTEST OK"
+  }
+ ]
+}

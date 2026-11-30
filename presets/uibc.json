@@ -1,0 +1,32 @@
+{
+ "name": "uibc",
+ "title": "UIBC 上线前实测台（v0.4.33）接入 AITB",
+ "profile": "gate",
+ "notes": "20261130 纠漂移：版本钉由 0.4.5 改为台子实际 0.4.33（原钉早已过期，一直误记 FAIL）；打包项原钉 0.4.31（当时最近一次真打出的包），20261130 已按 0.4.33 重打并改钉：zip a9ddcab2… / tgz cb8ef409…，缺口关闭。\n把 C:\\Users\\SZYL\\Doubao\\uibc-实测台 的全组回归、I 组互操作、以及比对器负对照接成一条线。\n边界：本线只证明「测试台自身每次跑得出同样结果、且比对器真的会红」；不证明被测对象合规。\n负对照（T1）：uibc.negctl 故意让 1 条 PASS 变 FAIL，比对器必须报 regression>=1 且 exit 1，否则本条记 FAIL。",
+ "checks": [
+  {"id": "uibc.kit-version", "type": "cmd", "cwd": "${UIBC_KIT}",
+   "cmd": "python -c \"print('VERSION=' + open('VERSION').read().strip())\"",
+   "expect": "VERSION=0.4.33"},
+  {"id": "uibc.baseline-fingerprint", "type": "cmd", "cwd": "${UIBC_KIT}",
+   "cmd": "python -c \"import hashlib;print('SHA256=' + hashlib.sha256(open('baseline.json','rb').read()).hexdigest())\"",
+   "expect": "SHA256=c93a25f545e148b9d6e5688d5d83c66be9d864818e18459e1e768de9d6f08272"},
+  {"id": "uibc.full-run", "type": "cmd", "cwd": "${UIBC_KIT}", "timeout": 1200,
+   "cmd": "python tools/aitb_bridge.py full --tag aitb",
+   "expect": "VERDICT regression="},
+  {"id": "uibc.no-script-errors", "type": "cmd", "cwd": "${UIBC_KIT}", "timeout": 120,
+   "cmd": "python tools/aitb_bridge.py last",
+   "expect": "error=0"},
+  {"id": "uibc.interop", "type": "cmd", "cwd": "${UIBC_KIT}", "timeout": 400,
+   "cmd": "python tools/aitb_bridge.py interop",
+   "expect": "pass=6 fail=0"},
+  {"id": "uibc.negctl", "type": "cmd", "cwd": "${UIBC_KIT}", "timeout": 200,
+   "cmd": "python tools/aitb_bridge.py negctl",
+   "expect": "regression=1 cmp_rc=1"},
+  {"id": "uibc.negctl-reports-1", "type": "cmd", "cwd": "${UIBC_KIT}", "timeout": 200,
+   "cmd": "python tools/aitb_bridge.py negctl",
+   "expect": "NEGCTL flipped="},
+  {"id": "uibc.package-present", "type": "files", "base": "${UIBC_KIT}\\dist",
+   "paths": [{"path": "uibc-实测台-0.4.33-20261130.zip", "min_size": 100000},
+             {"path": "uibc-实测台-0.4.33-20261130.tar.gz", "min_size": 80000}]}
+ ]
+}

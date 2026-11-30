@@ -1,0 +1,32 @@
+{
+ "name": "corpus-health",
+ "title": "一致性语料体检（冻结树不动 + 勘误事实可复算）",
+ "profile": "gate",
+ "notes": "判的是已发布语料本身：①冻结解包树是否被偷改（树哈希必须与基线一致）；②勘误所断言的五个数字是否仍成立；③勘误附件包是否齐全。此预设只读，不改语料任何字节。凡 profile=gate 必须有反照，见同名 corpus-health-negctl.json。",
+ "checks": [
+  {
+   "id": "corpus.tree_intact",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 90,
+   "cmd": "python out/uibc-conformance-0.5.6-annot/verify_tree.py",
+   "expect": "TREE OK"
+  },
+  {
+   "id": "corpus.fact_set",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 90,
+   "cmd": "python out/uibc-conformance-0.5.6-annot/verify_tree.py",
+   "expect": "SUMMARY cases=58 accept=6 refuse=52 badjson=1 labels=16"
+  },
+  {
+   "id": "corpus.annot_complete",
+   "type": "cmd",
+   "cwd": "${AITB_DIR}",
+   "timeout": 30,
+   "cmd": "python -c \"import pathlib,json,sys;d=pathlib.Path('out/uibc-conformance-0.5.6-annot');f=['CONFORMANCE-RULES.md','ERRATA-0.5.6.md','README.corrected.md','manifest.expectation-schema.proposal.json','verify_tree.py','receipt.json'];m=[x for x in f if not (d/x).exists()];print('ANNOT FAIL missing='+','.join(m)) if m else print('ANNOT OK files='+str(len(f)));sys.exit(1 if m else 0)\"",
+   "expect": "ANNOT OK files=6"
+  }
+ ]
+}
