@@ -144,7 +144,15 @@ def corpus_ctx():
 
 # ---------------------------------------------------------------- fixtures
 def selftest():
-    ids, _, n_agree, _ = corpus_ctx()
+    # Hermetic mode: the public instrument mirror ships no corpus, so when the live
+    # corpus/run files are absent the fixtures are built on a synthetic id set.
+    # The predicates under test are pure functions of (manifest, ctx), so a broken
+    # manifest must still trip exactly the requirement it breaks.
+    try:
+        ids, _, n_agree, _ = corpus_ctx()
+    except Exception:
+        ids = ["hermetic-%02d" % i for i in range(1, 8)]
+        n_agree = len(ids)   # a clean manifest must have fail=0, or N5 fires on the good case
     base = {"attempted": len(ids), "pass": n_agree, "fail": len(ids) - n_agree,
             "skipped": 0, "completeness": "complete",
             "counting_rule": "pass = polarity agreement with the corpus expectation"}
