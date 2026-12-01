@@ -49,7 +49,7 @@ def main():
     if "never PASS" not in rec.get("claim", {}).get("not_claimed", ""):
         bad.append("receipt does not disclose that PASS is never emitted")
     man = rec.get("conformance_manifest", {})
-    n_cases = sum(1 for p in (BENCH / "out" / "uibc-conformance-0.5.7-build" / "cases").iterdir()
+    n_cases = sum(1 for p in (BENCH / "out" / "uibc-conformance-corpus-r67" / "cases").iterdir()
                   if p.is_dir())
     if man.get("attempted") != n_cases or man.get("skipped") != 0:
         bad.append(f"conformance manifest not auditable: attempted={man.get('attempted')} skipped={man.get('skipped')}")
@@ -68,7 +68,7 @@ def main():
     # 4) an open defect must block SPEC_VALIDATED
     with tempfile.TemporaryDirectory() as td:
         suite = pathlib.Path(td) / "suite"
-        shutil.copytree(BENCH / "out" / "uibc-conformance-0.5.7-build", suite)
+        shutil.copytree(BENCH / "out" / "uibc-conformance-corpus-r67", suite)
         rc, out = run(["--request", "LOCAL_CONFORMANT", "--out", str(pathlib.Path(td) / "r.json")])
         if rc != 0:
             bad.append(f"copied suite should still grant LOCAL_CONFORMANT, got rc={rc}")

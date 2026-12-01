@@ -9,7 +9,7 @@ tell a broken package from a good one and this exits 1.
 import json, pathlib, re, shutil, subprocess, sys, tempfile
 
 BENCH = pathlib.Path(r"D:/Workbuddy/00-总控台/bench")
-BUILD = BENCH / "out" / "uibc-conformance-0.5.7-build"
+BUILD = BENCH / "out" / "uibc-conformance-corpus-r67"
 DRIVER = BENCH / "tools" / "refimpl_suite.py"
 
 

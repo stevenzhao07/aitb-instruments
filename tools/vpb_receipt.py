@@ -16,7 +16,7 @@ import argparse, hashlib, json, os, pathlib, platform, subprocess, sys
 from datetime import datetime, timezone
 
 BENCH = pathlib.Path(r"D:/Workbuddy/00-总控台/bench")
-SUITE = BENCH / "out" / "uibc-conformance-0.5.7-build"
+SUITE = BENCH / "out" / "uibc-conformance-corpus-r67"
 SUITE_056 = BENCH / "out" / "uibc-conformance-0.5.6"
 VERIFIER = BENCH / "tools" / "node_verifier" / "verify.mjs"
 COVERAGE = BENCH / "tools" / "node_verifier" / "coverage.json"

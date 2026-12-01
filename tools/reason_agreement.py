@@ -21,12 +21,12 @@ Exit 0 always (this is measurement, not a gate); the gate lives in AITB.
 import collections, json, pathlib, re, subprocess, sys
 
 BENCH = pathlib.Path(r"D:/Workbuddy/00-总控台/bench")
-SUITE = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else BENCH / "out" / "uibc-conformance-0.5.7-build"
+SUITE = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else BENCH / "out" / "uibc-conformance-corpus-r67"
 PYZ = SUITE / "uibc_core.pyz"
 NODE = BENCH / "tools" / "node_verifier" / "verify.mjs"
 DERIVED = BENCH / "out" / "derived"
 JSON_START = re.compile(r"^\s*\{")
-JSON_ALIASES = BENCH / "out" / "uibc-conformance-0.5.7-build" / "check-aliases.json"
+JSON_ALIASES = BENCH / "out" / "uibc-conformance-corpus-r67" / "check-aliases.json"
 
 
 def load_equiv():

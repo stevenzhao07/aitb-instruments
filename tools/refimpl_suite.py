@@ -15,7 +15,7 @@ Exit 0 only when every case agrees.
 import json, pathlib, re, subprocess, sys
 
 BENCH = pathlib.Path(r"D:/Workbuddy/00-总控台/bench")
-DEFAULT = BENCH / "out" / "uibc-conformance-0.5.7-build"
+DEFAULT = BENCH / "out" / "uibc-conformance-corpus-r67"
 VERDICT = re.compile(r'"result"\s*:\s*"(PASS|FAIL|INCONCLUSIVE)"')
 RC_MAP = {0: "PASS", 1: "INCONCLUSIVE", 2: "FAIL"}
 

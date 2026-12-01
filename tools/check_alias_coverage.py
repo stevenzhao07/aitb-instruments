@@ -13,7 +13,7 @@ data structure, not in a print literal.
 import json, pathlib, sys
 
 SUITE = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else \
-    pathlib.Path(r"D:/Workbuddy/00-总控台/bench/out/uibc-conformance-0.5.7-build")
+    pathlib.Path(r"D:/Workbuddy/00-总控台/bench/out/uibc-conformance-corpus-r67")
 
 OK = ["ALIAS", "OK"]
 

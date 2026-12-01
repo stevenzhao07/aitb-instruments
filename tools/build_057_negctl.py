@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Negative control for the 0.5.7 build gate: break one case, expect disagreement.
 
-Copies out/uibc-conformance-0.5.7-build to a scratch dir, corrupts one file of
+Copies out/uibc-conformance-corpus-r67 to a scratch dir, corrupts one file of
 case 01 (a correct package), and runs the Node verifier on the copy. The
 verifier must now report (n-1)/n instead of n/n — if it still reports 59/59,
 the gate cannot tell a broken corpus from a good one and this exits 1.
@@ -9,7 +9,7 @@ the gate cannot tell a broken corpus from a good one and this exits 1.
 import json, os, pathlib, shutil, subprocess, sys, tempfile
 
 BENCH = pathlib.Path(r"D:/Workbuddy/00-总控台/bench")
-BUILD = BENCH / "out" / "uibc-conformance-0.5.7-build"
+BUILD = BENCH / "out" / "uibc-conformance-corpus-r67"
 VERIFY = BENCH / "tools" / "node_verifier" / "verify.mjs"
 
 

@@ -2,7 +2,7 @@
  "name": "uibc-conformance-057",
  "title": "0.5.7 候选语料构建（59 例 + 单字段 + 可复算摘要）",
  "profile": "gate",
- "notes": "判的是 0.5.7 候选本身：①构建可复现（重跑仍 59/59 且目录/manifest/expected 三数一致）；②第二实现对 59 例仍全一致、误拒 0；③每个内部检查名都有语义别名（判分不再取决于命名）；④冻结的 0.5.6 树一字节未动。只写 out/uibc-conformance-0.5.7-build，不碰已发布归档。补两路参考实现通道：0.5.7 候选 59/59、0.5.6 原版 58/58，防新语料引入回归。",
+ "notes": "判的是 0.5.7 候选本身：①构建可复现（重跑仍 59/59 且目录/manifest/expected 三数一致）；②第二实现对 59 例仍全一致、误拒 0；③每个内部检查名都有语义别名（判分不再取决于命名）；④冻结的 0.5.6 树一字节未动。只写 out/uibc-conformance-corpus-r67，不碰已发布归档。补两路参考实现通道：0.5.7 候选 59/59、0.5.6 原版 58/58，防新语料引入回归。",
  "checks": [
   {
    "id": "build057.reproducible",
@@ -17,7 +17,7 @@
    "type": "cmd",
    "cwd": "${AITB_DIR}",
    "timeout": 300,
-   "cmd": "node tools/node_verifier/verify.mjs --suite out/uibc-conformance-0.5.7-build",
+   "cmd": "node tools/node_verifier/verify.mjs --suite out/uibc-conformance-corpus-r67",
    "expect": "极性一致 67/67"
   },
   {
@@ -41,7 +41,7 @@
    "type": "cmd",
    "cwd": "${AITB_DIR}",
    "timeout": 600,
-   "cmd": "python tools/refimpl_suite.py out/uibc-conformance-0.5.7-build",
+   "cmd": "python tools/refimpl_suite.py out/uibc-conformance-corpus-r67",
    "expect": "参考实现一致 67/67"
   },
   {
@@ -57,7 +57,7 @@
    "type": "cmd",
    "cwd": "${AITB_DIR}",
    "timeout": 600,
-   "cmd": "python tools/reason_agreement.py out/uibc-conformance-0.5.7-build",
+   "cmd": "python tools/reason_agreement.py out/uibc-conformance-corpus-r67",
    "expect": "REASON ref=61/61 node=61/61"
   },
   {
@@ -73,7 +73,7 @@
    "type": "cmd",
    "cwd": "${AITB_DIR}",
    "timeout": 600,
-   "cmd": "python tools/first_reason.py out/uibc-conformance-0.5.7-build",
+   "cmd": "python tools/first_reason.py out/uibc-conformance-corpus-r67",
    "expect": "FIRST-REASON ref_first=58/61 node_first=57/61"
   },
   {

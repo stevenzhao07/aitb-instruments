@@ -31,9 +31,9 @@ Exit 0 = consistent; 1 = violation.
 import argparse, json, pathlib, sys
 
 BENCH = pathlib.Path(__file__).resolve().parent.parent
-CORPUS = BENCH / "out" / "uibc-conformance-0.5.7-build"
+CORPUS = BENCH / "out" / "uibc-conformance-corpus-r67"
 RECEIPT = BENCH / "out" / "derived" / "vpb-receipt.json"
-RUN = BENCH / "out" / "derived" / "refimpl-suite-uibc-conformance-0.5.7-build.json"
+RUN = BENCH / "out" / "derived" / "refimpl-suite-uibc-conformance-corpus-r67.json"
 REQMAP = BENCH / "presets" / "completeness-requirements.json"
 
 

@@ -10,13 +10,13 @@ not an errata):
   E5  check-name aliases               expected_checks keeps S-labels, adds semantic aliases
   E6  per-case digest                  undefined sha256 -> documented case_digest
 
-Output: out/uibc-conformance-0.5.7-build/
+Output: out/uibc-conformance-corpus-r67/
 Exit 0 = build produced and self-consistent; 1 = a precondition failed.
 """
 import hashlib, json, pathlib, shutil, sys
 
 SRC = pathlib.Path(r"D:/Workbuddy/00-总控台/bench/out/uibc-conformance-0.5.6")
-DST = pathlib.Path(r"D:/Workbuddy/00-总控台/bench/out/uibc-conformance-0.5.7-build")
+DST = pathlib.Path(r"D:/Workbuddy/00-总控台/bench/out/uibc-conformance-corpus-r67")
 
 # 语义别名：把参考实现的内部编号对上人话，实现者用任一名字都算理由一致
 ALIASES = {

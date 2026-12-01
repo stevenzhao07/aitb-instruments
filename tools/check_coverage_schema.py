@@ -19,7 +19,7 @@ import json, pathlib, subprocess, sys
 
 BENCH = pathlib.Path(r"D:/Workbuddy/00-总控台/bench")
 COV = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else BENCH / "tools" / "node_verifier" / "coverage.json"
-SUITE = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else BENCH / "out" / "uibc-conformance-0.5.7-build"
+SUITE = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else BENCH / "out" / "uibc-conformance-corpus-r67"
 SCHEMA = BENCH / "tools" / "node_verifier" / "check-coverage.schema.json"
 VERIFIER = BENCH / "tools" / "node_verifier" / "verify.mjs"
 
