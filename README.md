@@ -3,7 +3,7 @@
 Read-only mirror of the instrument side of AITB (Assurance Instrument Test Bench), so that an outside
 party can fetch the bytes and run the checks without any credential.
 
-Languages: **English (this page)** | [简体中文](README.zh-CN.md) - machine-translated, may lag behind this page. No browser translation needed, but if you prefer, any translator will work: this page loads no scripts and no external resources, so translating it cannot be broken by anything.
+Languages: **English (this page)** | [Chinese (Simplified)](README.zh-CN.md) - machine-translated, may lag behind this page. No browser translation needed, but if you prefer, any translator will work: this page loads no scripts and no external resources, so translating it cannot be broken by anything.
 
 Here: the second implementation (`tools/node_verifier/verify.mjs`), coverage/metachecks, completeness
 requirements N1-N8 (`presets/completeness-requirements.json`), the promotion receipt (`tools/vpb_receipt.py`),
